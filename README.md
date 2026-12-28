@@ -18,7 +18,7 @@ An e-commerce toy store keeps its website traffic, orders and refunds in separat
 - Revenue grew every year: $129K in 2012 (March to December), $393K in 2013 and $1.08M in 2014.
 - Through March 19, 2015, gross revenue was **$340,375.55**, up **104.3%** against January 1–March 19, 2014 ($166,646.21). Comparing the full calendar quarters gives 78.4%.
 
-![Overview and Funnel](docs/images/page1_bg.png)
+![Overview and Funnel](docs/images/Overview.png)
 
 ---
 
