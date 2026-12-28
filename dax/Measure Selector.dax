@@ -1,0 +1,9 @@
+Measure Selector =
+{
+    ("Gross Revenue", NAMEOF('_Measures'[Gross Revenue]), 0),
+    ("Total Profit", NAMEOF('_Measures'[Total Profit]), 1),
+    ("Total Orders", NAMEOF('_Measures'[Total Orders]), 2),
+    ("Conversion Rate %", NAMEOF('_Measures'[Conversion Rate %]), 3),
+    ("AOV", NAMEOF('_Measures'[AOV]), 4),
+    ("Refund Rate %", NAMEOF('_Measures'[Refund Rate %]), 5)
+}

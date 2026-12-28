@@ -1,0 +1,5 @@
+// Moving Avg 3M
+MOVINGAVERAGE([Gross Revenue], 3)
+
+// Running Total
+RUNNINGSUM([Gross Revenue])

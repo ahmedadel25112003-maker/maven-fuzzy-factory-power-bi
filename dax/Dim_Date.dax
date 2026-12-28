@@ -1,0 +1,18 @@
+Dim_Date =
+VAR MinYear = YEAR(MIN(Fact_Sessions[Date]))
+VAR MaxYear = YEAR(MAX(Fact_Sessions[Date]))
+RETURN
+ADDCOLUMNS(
+    CALENDAR(DATE(MinYear,1,1), DATE(MaxYear,12,31)),
+    "Year", YEAR([Date]),
+    "Quarter", "Q" & QUARTER([Date]),
+    "Month Number", MONTH([Date]),
+    "Month Name", FORMAT([Date], "MMMM"),
+    "Month Short", FORMAT([Date], "MMM"),
+    "Year-Month", FORMAT([Date], "YYYY-MM"),
+    "Year-Month Sort", YEAR([Date]) * 100 + MONTH([Date]),
+    "Day", DAY([Date]),
+    "Weekday Number", WEEKDAY([Date], 2),
+    "Weekday", FORMAT([Date], "dddd"),
+    "Day Type", IF(WEEKDAY([Date], 2) >= 6, "Weekend", "Weekday")
+) 

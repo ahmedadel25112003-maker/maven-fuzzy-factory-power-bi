@@ -1,0 +1,2 @@
+LocalDateTable_657df040-6376-499e-a478-76845c44edad =
+Calendar(Date(Year(MIN('Fact_Sessions'[created_at])), 1, 1), Date(Year(MAX('Fact_Sessions'[created_at])), 12, 31))

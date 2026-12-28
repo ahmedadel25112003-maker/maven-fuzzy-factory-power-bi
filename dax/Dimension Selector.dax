@@ -1,0 +1,6 @@
+Dimension Selector =
+{
+    ("Product", NAMEOF('Dim_Products'[product_name]), 0),
+    ("Channel", NAMEOF('Dim_Channels'[Channel_Group]), 1),
+    ("Device", NAMEOF('Fact_Sessions'[device_type]), 2)
+}

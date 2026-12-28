@@ -1,0 +1,63 @@
+Gross Revenue = SUM ( Fact_Order_Items[price_usd] )
+
+COGS = SUM ( Fact_Order_Items[cogs_usd] )
+
+Total Refunded Amount = SUM ( Fact_Refunds[refund_amount_usd] )
+
+Net Revenue = [Gross Revenue] - [Total Refunded Amount]
+
+Total Profit = [Net Revenue] - [COGS]
+
+Profit Margin % = DIVIDE ( [Total Profit], [Net Revenue] )
+
+Total Sessions = DISTINCTCOUNT ( Fact_Sessions[website_session_id] )
+
+Total Orders = DISTINCTCOUNT ( Fact_Order_Items[order_id] )
+
+Conversion Rate % = IF ( ISFILTERED ( Dim_Products ), BLANK (), DIVIDE ( [Total Orders], [Total Sessions] ) )
+
+AOV = DIVIDE ( [Gross Revenue], [Total Orders] )
+
+Revenue per Session = IF ( ISFILTERED ( Dim_Products ), BLANK (), DIVIDE ( [Gross Revenue], [Total Sessions] ) )
+
+Items Sold = COUNTROWS ( Fact_Order_Items )
+
+Refunded Items = COUNTROWS ( Fact_Refunds )
+
+Refund Rate % = DIVIDE ( [Refunded Items], [Items Sold] )
+
+Last Data Date = CALCULATE ( MAX ( Fact_Sessions[Date] ), ALL ( Fact_Sessions ) )
+
+Revenue Target =
+
+CALCULATE ( SUM ( Fact_Targets[Target] ), Fact_Targets[Metric] = "Revenue Target" )
+
+Orders Target =
+
+CALCULATE ( SUM ( Fact_Targets[Target] ), Fact_Targets[Metric] = "Orders Target" )
+
+Revenue vs Target % = DIVIDE ( [Gross Revenue], [Revenue Target] )
+
+Pageviews = COUNTROWS ( Fact_Pageviews )
+
+Funnel Sessions = DISTINCTCOUNT ( Fact_Pageviews[website_session_id] )
+
+Previous Step Sessions =
+
+VAR CurrentStep = SELECTEDVALUE ( Dim_Funnel[Step] )
+RETURN
+    IF (
+        NOT ISBLANK ( CurrentStep ),
+        CALCULATE ( [Funnel Sessions], ALL ( Dim_Funnel ), Dim_Funnel[Step] = CurrentStep - 1 )
+    )
+
+Step Conversion % = DIVIDE ( [Funnel Sessions], [Previous Step Sessions] )
+
+Drop-off % = IF ( ISBLANK ( [Previous Step Sessions] ), BLANK (), 1 - [Step Conversion %] )
+
+% of Landing Sessions =
+
+DIVIDE (
+    [Funnel Sessions],
+    CALCULATE ( [Funnel Sessions], ALL ( Dim_Funnel ), Dim_Funnel[Step] = 1 )
+)

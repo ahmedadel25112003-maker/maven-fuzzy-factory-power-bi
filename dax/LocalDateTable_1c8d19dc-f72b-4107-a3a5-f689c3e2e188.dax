@@ -1,0 +1,2 @@
+LocalDateTable_1c8d19dc-f72b-4107-a3a5-f689c3e2e188 =
+Calendar(Date(Year(MIN('Fact_Orders'[created_at])), 1, 1), Date(Year(MAX('Fact_Orders'[created_at])), 12, 31))

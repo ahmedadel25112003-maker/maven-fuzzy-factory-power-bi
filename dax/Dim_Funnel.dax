@@ -1,0 +1,15 @@
+Dim_Funnel =
+
+DATATABLE (
+    "Step", INTEGER,
+    "Step Name", STRING,
+    {
+        { 1, "1. Landing Page" },
+        { 2, "2. Products" },
+        { 3, "3. Product Page" },
+        { 4, "4. Cart" },
+        { 5, "5. Shipping" },
+        { 6, "6. Billing" },
+        { 7, "7. Order Confirmed" }
+    }
+)

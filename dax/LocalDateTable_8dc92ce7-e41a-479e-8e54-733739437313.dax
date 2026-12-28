@@ -1,0 +1,2 @@
+LocalDateTable_8dc92ce7-e41a-479e-8e54-733739437313 =
+Calendar(Date(Year(MIN('Fact_Pageviews'[created_at])), 1, 1), Date(Year(MAX('Fact_Pageviews'[created_at])), 12, 31))

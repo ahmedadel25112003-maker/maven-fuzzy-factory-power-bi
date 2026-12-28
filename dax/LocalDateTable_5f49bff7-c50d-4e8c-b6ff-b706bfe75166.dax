@@ -1,0 +1,2 @@
+LocalDateTable_5f49bff7-c50d-4e8c-b6ff-b706bfe75166 =
+Calendar(Date(Year(MIN('Fact_Refunds'[created_at])), 1, 1), Date(Year(MAX('Fact_Refunds'[created_at])), 12, 31))

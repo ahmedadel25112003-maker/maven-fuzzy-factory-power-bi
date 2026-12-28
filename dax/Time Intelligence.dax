@@ -1,0 +1,35 @@
+// Current
+SELECTEDMEASURE()
+
+// YTD
+CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dim_Date[Date] ) )
+
+// PY
+VAR CutOff = EDATE ( [Last Data Date], -12 )
+RETURN
+    CALCULATE (
+        SELECTEDMEASURE (),
+        SAMEPERIODLASTYEAR ( Dim_Date[Date] ),
+        Dim_Date[Date] <= CutOff
+    )
+
+// Format string expression: "0.0%"
+// YoY %
+VAR CutOff = EDATE ( [Last Data Date], -12 )
+VAR Curr = SELECTEDMEASURE ()
+VAR PY =
+    CALCULATE (
+        SELECTEDMEASURE (),
+        SAMEPERIODLASTYEAR ( Dim_Date[Date] ),
+        Dim_Date[Date] <= CutOff
+    )
+RETURN
+    DIVIDE ( Curr - PY, PY )
+
+// Format string expression: "0.0%"
+// MoM %
+VAR Curr = SELECTEDMEASURE ()
+VAR PM =
+    CALCULATE ( SELECTEDMEASURE (), DATEADD ( Dim_Date[Date], -1, MONTH ) )
+RETURN
+    DIVIDE ( Curr - PM, PM )

@@ -1,0 +1,2 @@
+LocalDateTable_193a1334-d370-4d02-bf24-cfbed13aeade =
+Calendar(Date(Year(MIN('Dim_Products'[created_at])), 1, 1), Date(Year(MAX('Dim_Products'[created_at])), 12, 31))
