@@ -2,7 +2,7 @@
 
 An e-commerce toy store keeps its website traffic, orders and refunds in separate tables. This project joins them into one analytical model and a four-page report that shows where shoppers drop out of the purchase journey, which channels and products pay off, and how the business performs against last year and against target.
 
-![Home page](docs/images/10_home_page.png)
+![Home page](docs/images/home_background.png)
 
 **Tools:** Power Query (M), Star Schema modeling, DAX, Calculation Groups, Field Parameters, Visual Calculations
 **Data:** [Toy Store E-Commerce Database](https://mavenanalytics.io/data-playground) from Maven Analytics (March 2012 to March 19, 2015)
@@ -18,7 +18,7 @@ An e-commerce toy store keeps its website traffic, orders and refunds in separat
 - Revenue grew every year: $129K in 2012 (March to December), $393K in 2013 and $1.08M in 2014.
 - Through March 19, 2015, gross revenue was **$340,375.55**, up **104.3%** against January 1–March 19, 2014 ($166,646.21). Comparing the full calendar quarters gives 78.4%.
 
-![Overview and Funnel](docs/images/11_overview.png)
+![Overview and Funnel](docs/images/page1_bg.png)
 
 ---
 
@@ -31,7 +31,7 @@ An e-commerce toy store keeps its website traffic, orders and refunds in separat
 | **Time & Profit** | Trend with a running total and a 3-month moving average (Visual Calculations), revenue against target, and a matrix with Current, YTD, PY, YoY % and MoM % driven by a Calculation Group. |
 | **Model & Lineage** | The data model and a short description of the Power Query, model and DAX layers. |
 
-![Time and Profit](docs/images/12_time_profit.png)
+![Time and Profit](docs/images/page2_bg.png)
 
 ---
 
